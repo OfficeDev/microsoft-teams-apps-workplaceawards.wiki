@@ -2,11 +2,11 @@ The Awardster app logs telemetry to [Azure Application Insights](https://azure.m
 
 The Awardster app integrates with Application Insights to gather bot activity analytics, as described [here](https://blog.botframework.com/2019/03/21/bot-analytics-behind-the-scenes/).
 
-The app logs AadObjectId of user for tracing logs. The deployer should ensure that the solution meets their privacy/data retention requirements, and can choose to remove it if they wish.
+The app logs AadObjectId of user for tracing logs. The app installer should ensure that the solution meets their privacy and data retention requirements, and can choose to remove it if they wish.
 
 The app logs following events:
 
->> [PENDING]
+<<ToDo>>
 
 [[/Images/trace_example.png|troubleshooting guide]]
 
