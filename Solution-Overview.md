@@ -1,36 +1,32 @@
-[[/Images/architecture_overview.png|Awardster architecture diagram]]
+[[/Images/architecture_overview.PNG|Awardster architecture diagram]]
 
-  
+The **Awardster** application has the following main components: 
 
-The **Awardster** application has the following main components:
-
-  
-
-## Awardster Bot
+**Bot**
 
 The bot is built using the [Bot Framework SDK v4 for .NET](https://docs.microsoft.com/en-us/azure/bot-service/bot-service-overview-introduction?view=azure-bot-service-4.0) and [ASP.NET Core 2.1](https://docs.microsoft.com/en-us/aspnet/core/?view=aspnetcore-2.1). The bot has a conversational interface in team scope for users. 
 
-Awardster Bot provides all end users (internal users seeking help from a central team) and easy interface (bot) to:
+Awardster Bot provides all end users (internal users seeking help from a central team) an easy interface (bot) to:
 
-* Configure the R&R admin from list of members in team.
+* Configure the app captain from list of members in team.
 
 * Nominate team members once the reward cycle is active.
 
-* Endorse other team members for the rewards. Endorsement can be done only once for given nomination by each user.
+* Endorse other award nominations. You can endorse an award nomination only once.
 
-## Awardster Tab
+**Tab**
 
-Manage Rewards tab will show nominations for all rewards in current cycle. Only R&R admin will have access to this tab. This tab will be used to  publish results. If the user is not an admin, he/she can see the winners of the previously published reward cycle.
+Manage Rewards tab will show all award nominations in current cycle. App captain will use this tab to publish results for the active reward cycle. Other users will be able to see a historical view of winners from previously published reward cycles.
 
-Tab will have three  action buttons:
+It will have three action buttons:
 
--   Publish Results: Publish results will reward selected nominations and publish winners in team channel. A confirmation will appear on click of Publish Results button. Confirmation message will show count of winners for each category.
+-   Publish Results: App captain will select winners from each award category and click on Publish results which will publish the list of winners in the channel.
     
--   Manage Reward Cycle: Manage new cycle will open a task module. Task module will have two options:  *Manage Awards* & *Set Reward Cycle*
+-   Manage Reward Cycle: Manage new cycle will open a task module. The Task module will have sub tabs:  *Manage Awards* & *Set Reward Cycle*. The app captain will be able to perform CRUD operations on Award categories and schedule a one-time or recurring reward cycle.
 
-- Configure R&R Admin: Existing Admin can change the R&R admin, in case he/she chooses to leave the team or any other reasons.
+- Configure app captain: Team member performing the role of the app captain can select a different team member as the app captain.
   
 
-## Awardster Messaging Extension
+**Messaging Extension**
 
 A messaging extension with [query commands](https://docs.microsoft.com/en-us/microsoftteams/platform/concepts/messaging-extensions/search-extensions), which the team can use to search for nominations of current reward cycle in the team. It also implements messaging action that user can use to nominate other team members for the reward.
