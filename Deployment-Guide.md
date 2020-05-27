@@ -14,7 +14,7 @@ To begin, you will need:
 
 * Application Insights
 
-* A copy of the Awardster app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-apps-rewardsandrecognition)
+* A copy of the Awardster app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-app-awardster)
 
   
 
@@ -38,7 +38,7 @@ Register one Azure AD applications in your tenant's directory: for the bot and t
 
   
 
-[[/Images/multitenant_app_creation.png|Multi tenant selection in app registration portal]]
+[[/Images/multitenant_app_creation.PNG|Multi tenant selection in app registration portal]]
 
   
 
@@ -50,7 +50,7 @@ Register one Azure AD applications in your tenant's directory: for the bot and t
 
   
 
-[[/Images/multitenant_app_overview.png| App registration overview page]]
+[[/Images/multitenant_app_overview.PNG| App registration overview page]]
 
   
 
@@ -58,7 +58,7 @@ Register one Azure AD applications in your tenant's directory: for the bot and t
 
   
 
-[[Images/multitenant_app_secret.png| App registration secret overview page]]
+[[Images/multitenant_app_secret.PNG| App registration secret overview page]]
 
   
 
