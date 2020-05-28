@@ -50,7 +50,7 @@ Register one Azure AD applications in your tenant's directory: for the bot and t
 
   
 
-[[/Images/multitenant_app_overview.PNG| App registration overview page]]
+[[/Images/MultitenantAppOverview.PNG| App registration overview page]]
 
   
 
@@ -88,7 +88,7 @@ We recommend that you copy these values into a text file, using an application l
 
 1. Click on the "Deploy to Azure" button below.
 
-[![Deploy to Azure](https://azuredeploy.net/deploybutton.png)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-incidentreport%2Fmaster%2FDeployment%2Fazuredeploy.json)
+[![Deploy to Azure](https://azuredeploy.net/deploybutton.png)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-app-awardster%2Fmaster%2FDeployment%2Fazuredeploy.json)
 
   
 
@@ -250,7 +250,7 @@ Create two Teams app packages: one for end-users to install personally, and one 
 
   
 
-[[/Images/file-explorer.png|Manifest file in windows explorer]]
+[[/Images/ManifestUI.png|Manifest file in windows explorer]]
 
   
 
