@@ -2,8 +2,10 @@
 
 Organizations adopt employee recognition programs to raise employee morale; attract and retain key employees; elevate productivity; increase competitiveness, revenues and profitability; improve quality, safety and customer service; and reduce employee stress, absenteeism and turnover.
 
-**What is Awardster App? **
-Using the Awardster App in Microsoft Teams, Organizations will be able to setup one such recognition program right within the teams context. The app consciously encourages and fosters the culture of employee recognition in a modern workplace. It allows employees to nominate other employees easily for specific awards and support the nomination on Teams. The app also provides a structure to the approval process for nominees to become winners.
+### What is Awardster App?
+Awardster App provides a simple and intuitive way for any organization to setup and manage an employee Rewards & Recognition (R&R) program right within the Teams. It allows employees in a team to nominate their colleagues easily for awards and endorse such nominations to show their support. It also provides a designated owner for the R&R process (aka R&R Captain) the ability to view the nominations and grant awards. In this way, the app provides a structure to the award nomination and approval process that is integral to any R&R program
+
+The app consciously encourages and fosters the culture of employee recognition in a modern workplace. 
 
 The app workflow is described below:
 
