@@ -2,7 +2,7 @@
 
 Organizations adopt employee recognition programs to raise employee morale; attract and retain key employees; elevate productivity; increase competitiveness, revenues and profitability; improve quality, safety and customer service; and reduce employee stress, absenteeism and turnover.
 
-Using the Awardster App in Microsoft Teams, Organizations will be able to setup once such recognition program right within the teams context. The app consciously encourages and fosters the culture of employee recognition in a modern workplace. It allows employees to nominate other employees easily for specific awards and support the nomination on Teams. The app also provides a structure to the approval process for nominees to become winners.
+Using the Awardster App in Microsoft Teams, Organizations will be able to setup one such recognition program right within the teams context. The app consciously encourages and fosters the culture of employee recognition in a modern workplace. It allows employees to nominate other employees easily for specific awards and support the nomination on Teams. The app also provides a structure to the approval process for nominees to become winners.
 
 The app workflow is described below:
 
