@@ -14,7 +14,7 @@ To begin, you will need:
 
 * Application Insights
 
-* A copy of the Awardster app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-app-awardster)
+* A copy of the Workplace Awards app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-app-awardster)
 
   
 
@@ -30,7 +30,7 @@ Register one Azure AD applications in your tenant's directory: for the bot and t
 
 2. Click on "New registration", and create an Azure AD application.
 
-1.  **Name**: The name of your Teams app - if you are following the template for a default deployment, we recommend "Awardster".
+1.  **Name**: The name of your Teams app - if you are following the template for a default deployment, we recommend "Workplace Awards".
 
 2.  **Supported account types**: Select "Accounts in any organizational directory"
 
@@ -114,7 +114,7 @@ We recommend that you copy these values into a text file, using an application l
 
 5. Enter a "Base Resource Name", which the template uses to generate names for the other resources.
 
-* The app service names `[Base Resource Name]`, must be available. For example, if you select `contosoawardster` as the base name, the names `contosoawardster` must be available (not taken); otherwise, the deployment will fail with a Conflict error.
+* The app service names `[Base Resource Name]`, must be available. For example, if you select `contosoworkplaceawards` as the base name, the names `contosoworkplaceawards` must be available (not taken); otherwise, the deployment will fail with a Conflict error.
 
 * Remember the base resource name that you selected. We will need it later.
 
@@ -264,7 +264,7 @@ Create two Teams app packages: one for end-users to install personally, and one 
 * We recommend using [app permission policies](https://docs.microsoft.com/en-us/microsoftteams/teams-app-permission-policies) to restrict access to this app to the members of the experts team.
 
   
- 3. Install the app (the `awardster.zip` package) to your team.
+ 3. Install the app (the `WorkplaceAwards.zip` package) to your team.
 
   
 

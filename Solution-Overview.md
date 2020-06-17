@@ -1,12 +1,12 @@
-[[/Images/architecture_overview.PNG|Awardster architecture diagram]]
+[[/Images/architecture_overview.PNG|Workplace Awards architecture diagram]]
 
-The **Awardster** application has the following main components: 
+The **Workplace Awards** app has the following main components: 
 
 **Bot**
 
 The bot is built using the [Bot Framework SDK v4 for .NET](https://docs.microsoft.com/en-us/azure/bot-service/bot-service-overview-introduction?view=azure-bot-service-4.0) and [ASP.NET Core 2.1](https://docs.microsoft.com/en-us/aspnet/core/?view=aspnetcore-2.1). The bot has a conversational interface in team scope for users. 
 
-Awardster Bot provides all end users (internal users seeking help from a central team) an easy interface (bot) to:
+Workplace Awards Bot provides all end users (internal users seeking help from a central team) an easy interface (bot) to:
 
 * Configure the app captain from list of members in team.
 

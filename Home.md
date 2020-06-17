@@ -1,9 +1,9 @@
-## Awardster App Template
+## Workplace Awards App Template
 
 Organizations adopt employee recognition programs to raise employee morale; attract and retain key employees; elevate productivity; increase competitiveness, revenues and profitability; improve quality, safety and customer service; and reduce employee stress, absenteeism and turnover.
 
-### What is Awardster App?
-Awardster App provides a simple and intuitive way for any organization to setup and manage an employee Rewards & Recognition (R&R) program right within the Teams. It allows employees in a team to nominate their colleagues easily for awards and endorse such nominations to show their support. It provides the owner of the R&R process (aka R&R Captain) the ability to view submitted nominations and grant awards. In this way, the app provides a structure to the award nomination and approval process that is integral to any R&R program.
+### What is Workplace Awards App?
+Workplace Awards App provides a simple and intuitive way for any organization to setup and manage an employee Rewards & Recognition (R&R) program right within the Teams. It allows employees in a team to nominate their colleagues easily for awards and endorse such nominations to show their support. It provides the owner of the R&R process (aka R&R Captain) the ability to view submitted nominations and grant awards. In this way, the app provides a structure to the award nomination and approval process that is integral to any R&R program.
 
 The app consciously encourages and fosters the culture of employee recognition in a modern workplace. 
 
