@@ -14,91 +14,56 @@ To begin, you will need:
 
 * Application Insights
 
-* A copy of the Workplace Awards app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-app-awardster)
+* A copy of the Workplace Awards app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-apps-workplaceawards)
 
-  
-
-### Step 1: Register Azure AD applications
+## Step 1: Register Azure AD applications
 
 Register one Azure AD applications in your tenant's directory: for the bot and tab app authentication.
 
   
-
 1. Log in to the Azure Portal for your subscription, and go to the "App registrations" blade [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps).
 
-  
-
-2. Click on "New registration", and create an Azure AD application.
+1. Click on "New registration", and create an Azure AD application.
 
 1.  **Name**: The name of your Teams app - if you are following the template for a default deployment, we recommend "Workplace Awards".
 
-2.  **Supported account types**: Select "Accounts in any organizational directory"
+1.  **Supported account types**: Select "Accounts in any organizational directory"
 
-3. Leave the "Redirect URL" field blank.
+1. Leave the "Redirect URL" field blank.
 
-  
+    [[/Images/multitenant_app_creation.PNG|Multi tenant selection in app registration portal]]
 
-[[/Images/multitenant_app_creation.PNG|Multi tenant selection in app registration portal]]
+1. Click on the "Register" button.
 
-  
+1. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID**; we will need it later. Verify that the "Supported account types" is set to **Multiple organizations**.
 
-3. Click on the "Register" button.
+    [[/Images/MultitenantAppOverview.PNG| App registration overview page]] 
 
-  
+1. On the side rail in the Manage section, navigate to the "Certificates & secrets" section. In the Client secrets section, click on "+ New client secret". Add a description for the secret and select Expires as "Never". Click "Add".
 
-4. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID**; we will need it later. Verify that the "Supported account types" is set to **Multiple organizations**.
+    [[Images/multitenant_app_secret.PNG| App registration secret overview page]]
 
-  
+1. Once the client secret is created, copy its **Value**, please take a note of the secret as it will be required later.
 
-[[/Images/MultitenantAppOverview.PNG| App registration overview page]]
-
-  
-
-5. On the side rail in the Manage section, navigate to the "Certificates & secrets" section. In the Client secrets section, click on "+ New client secret". Add a description for the secret and select an expiry time. Click "Add".
-
-  
-
-[[Images/multitenant_app_secret.PNG| App registration secret overview page]]
-
-  
-
-6. Once the client secret is created, copy its **Value**; we will need it later.
-
-   **Name**: The name of your tab app. We advise appending “Tab” to the name of this app; for example, “Reward and Recognition Tab”.
-
-
-At this point you have 4 unique values:
-
+At this point you have 3 unique values:
  
-* Application (client) ID for the bot and tab
+* Application (client) ID which will be later used during ARM deployment as Bot Client id and in manifest files as `<<botid>>`
 
-* Client secret for the bot
+* Client secret for the bot which will be later used during ARM deployment as Bot Client secret
 
-* Directory (tenant) ID, which is the same for both apps
+* Directory (tenant) ID
+ 
+We recommend that you copy these values into a text file, using an application like Notepad. We will need these values later. 
 
-
-  
-We recommend that you copy these values into a text file, using an application like Notepad. We will need these values later.
-
-  
-
-### Step 2: Deploy to your Azure subscription
-
-  
+## Step 2: Deploy to your Azure subscription
 
 1. Click on the "Deploy to Azure" button below.
 
-[![Deploy to Azure](https://azuredeploy.net/deploybutton.png)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-app-awardster%2Fmaster%2FDeployment%2Fazuredeploy.json)
-
-  
+[![Deploy to Azure](https://azuredeploy.net/deploybutton.png)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-workplaceawards%2Fmaster%2FDeployment%2Fazuredeploy.json) 
 
 2. When prompted, log in to your Azure subscription.
 
-  
-
 3. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
-
-  
 
 4. Select a subscription and resource group.
 
@@ -110,64 +75,31 @@ We recommend that you copy these values into a text file, using an application l
 
 * Azure Search
 
-  
-
 5. Enter a "Base Resource Name", which the template uses to generate names for the other resources.
 
 * The app service names `[Base Resource Name]`, must be available. For example, if you select `contosoworkplaceawards` as the base name, the names `contosoworkplaceawards` must be available (not taken); otherwise, the deployment will fail with a Conflict error.
 
 * Remember the base resource name that you selected. We will need it later.
 
-  
-
 6. Fill in the various IDs in the template:
 
-  
+1.  **Bot Client ID**: The application (client) ID registered in Step 1. 
 
-1.  **Bot Client ID**: The application (client) ID of the Microsoft Teams Bot app
+2.  **Bot Client Secret**: The client secret registered in Step 1.   
 
-  
-
-2.  **Bot Client Secret**: The client secret of the Microsoft Teams Bot app
-
-  
-
-3.  **Tenant Id**: The tenant ID above
-
+3.  **Tenant Id**: The tenant ID registered in Step 1. If your Microsoft Teams tenant is same as Azure subscription tenant, then we would recommend to keep the default values. 
   
 Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
 
-  
-
 7. If you wish to change the app name, description, and icon from the defaults, modify the corresponding template parameters.
-
-  
-
-8. Add the team link in team link input field. Get the link to the team with your experts from the Teams client. To do so, open Microsoft Teams, and navigate to the team. Click on the "..." next to the team name, then select "Get link to team".
-
-  
 
 9. Agree to the Azure terms and conditions by clicking on the check box "I agree to the terms and conditions stated above" located at the bottom of the page.
 
-  
-
 10. Click on "Purchase" to start the deployment.
 
-  
+11. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 20 minutes for the deployment to finish.
 
-11. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 10 minutes for the deployment to finish.
-
-  
-
-12. Once the deployment has finished, you would be directed to a page that has the following fields:
-
-* botId - This is the Microsoft Application ID for the Incident Reporter bot.
-
-* appDomain - This is the base domain for the Incident Reporter Bot.
-
-* configurationAppUrl - This is the URL for the configuration web application.
-
-### Step 3: Set up authentication for the app
+## Step 3: Set up authentication for the app
 
 1. Go back to the "App Registrations" page [here]([https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps)) 
 
