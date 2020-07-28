@@ -89,7 +89,7 @@ We recommend that you copy these values into a text file, using an application l
 
     * **Tenant Id**: The tenant ID registered in Step 1. If your Microsoft Teams tenant is same as Azure subscription tenant, then we would recommend to keep the default values. 
   
-Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
+    Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
 
 1. If you wish to change the app name, description, and icon from the defaults, modify the corresponding template parameters.
 
@@ -109,6 +109,23 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 
 1. Click on the application (this should be the same application registered in step 1)
 
+1. Under left menu, select **Authentication** under **Manage** section. 
+
+1. Select 'Accounts in any organizational directory (Any Azure AD directory - Multitenant)' under Supported account types and click "+Add a platform". 
+
+1. On the flyout menu, Select "Web"
+
+    [[/Images/RedirectUrlMenu.png|Redirect web URL selection flyout menu]]
+
+1. Add `https://[baseresourcename].azurefd.net/signin-simple-end` under Redirect URLs and click Configure button. 
+   For e.g. 
+
+   [[/Images/RedirectUrlConfiguration.png | Configure redirect URL]]
+
+1. Once the flyout menu close, scroll bottom to section 'Implicit Grant' and select check boxes "Access tokens" and "ID tokens" and click "Save" at the top bar.
+
+   [[/Images/ImplicitGrant.png | Implicit Grant registration]]
+
 1. Under left menu, select  **Expose an API**  under  **Manage**. 
 
     [[/Images/ExposeAnApiMenu.png|Expose an API menu]]
@@ -116,27 +133,28 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 1. Select the  **Set**  link to generate the Application ID URI in the form of  `api://{BotID}`. Insert your fully qualified domain name (with a forward slash "/" appended to the end) between the double forward slashes and the GUID. The entire ID should have the form of:  `api://fully-qualified-domain-name.com/{BotID}`
     -   for e.g.:  `api://subdomain.example.com:6789/c6c1f32b-5e55-4997-881a-753cc1d563b7`.
 
-
 1.  Select the  **Add a scope**  button. In the panel that opens, enter  `access_as_user`  as the  **Scope name**.
 
-1.  Set Who can consent? to Admins and users
+1.  Set Who can consent? to "Admins and users"
 
 1.  Fill in the fields for configuring the admin and user consent prompts with values that are appropriate for the  `access_as_user`  scope. Suggestions:
-    -   **Admin consent title:**  Teams can access the user’s profile
+    -   **Admin consent display name:**  Workplace awards
     -   **Admin consent description**: Allows Teams to call the app’s web APIs as the current user.
-    -   **User consent title**: Teams can access your user profile and make requests on your behalf
+    -   **User consent display name**: Teams can access your user profile and make requests on your behalf
     -   **User consent description:**  Enable Teams to call this app’s APIs with the same rights that you have
+
 1.  Ensure that  **State**  is set to  **Enabled**
 
 1.  Select  **Add scope**
-    -   Note: The domain part of the  **Scope name**  displayed just below the text field should automatically match the  **Application ID**  URI set in the previous step, with  `/access_as_user`  appended to the end; for example:
+    -   Note: The domain part of the  **Scope name**  displayed just below the text field should automatically match the  **Application ID**  URI set in 
+        the previous step, with  `/access_as_user`  appended to the end; for example:
         -   `api://subdomain.example.com:6789/c6c1f32b-5e55-4997-881a-753cc1d563b7/access_as_user`
 
-1.  In the  **Authorized client applications**  section, you identify the applications that you want to authorize to your app’s web application. Each of the following IDs needs to be entered:
+1.  In the same page in below section **Authorized client applications**, you identify the applications that you want to authorize to your app’s web application. Each of the following IDs needs to be entered. Click "+Add a client application" and copy-paste the below id and select checkbox "Authorized scopes". Repeat the step for second GUID. 
    -   `1fec8e78-bce4-4aaf-ab1b-5451cc387264`  (Teams mobile/desktop application)
    -   `5e3ce6c0-2b1f-4285-8d4b-75ee78787346`  (Teams web application)
 
-1.  Navigate to  **API Permissions**, and make sure to add the follow permissions:
+1.  Under left menu, navigate to  **API Permissions**, and make sure to add the follow permissions of Microsoft Graph API > Delegated permissions:
    -   User.Read (enabled by default)
    -   email
    -   offline_access
@@ -163,9 +181,13 @@ This step covers the Teams application package creation for teams scope and make
 
 1. Change the `<<botId>>` placeholder to your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID".
 
-1. In the "validDomains" section, replace the `<<appDomain>>` with your Bot App Service's domain. This will be `[BaseResourceName].azurefd.net`. For example if you chose "contosoworkplaceawards" as the base name, change the placeholder to `contosoworkplaceawards.azurefd.net`.
+1. Replace `<appbaseurl>` placeholder in configurationTabs.configurableUrl with the Azure front door URL created i.e.'https://[BaseResourceName].azurefd.net'. For example if you chose contoso-workplaceawards then the appbaseurl will be https://contoso-workplaceawards.azurefd.net. 
+  > note : please make sure to keep the URL path `/config-tab` as is. 
 
-1. In the "webApplicationInfo" section, replace the `<<Application client id>>` with Bot Client ID of the app created in Step 1. Also replace `<<Application URI>>` with following Application ID URI set in Step 3(3). This will be as follows `api://[BaseResourceName].azurefd.net/<<Application client id>>`. For e.g. `api://contosoworkplaceawards.azurefd.net/19c1102a-fffe-46c4-9a85-016bec13e0ab`
+1. In the "validDomains" section, replace the `<<appDomain>>` with your Bot App Service's domain. This will be `[BaseResourceName].azurefd.net`. For example if you chose "contosoworkplaceawards" as the base name, change the placeholder to `contosoworkplaceawards.azurefd.net`.
+  > note : please make sure to not add https:// in valid domains.
+
+1. In the "webApplicationInfo" section, replace the `<<botId>>` with Bot Client ID of the app created in Step 1. Also replace `api://<<applicationurl>>/<<botId>>` with following Application URI appended with bot client id. This will be as follows for example `api://contoso-workplaceawards.azurefd.net/19c1102a-fffe-46c4-9a85-016bec13e0ab` where contoso-workplaceawards is the base resource URL used under valid domains and configurable tabs and 19c1102a-fffe-46c4-9a85-016bec13e0ab is the bot client id. 
 
 1. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
 
@@ -180,7 +202,7 @@ This step covers the Teams application package creation for teams scope and make
 
 1. You can also upload it to your tenant's app catalog, so that it can be available for everyone in your tenant to install. See [here](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams)
 
-* We recommend using [app permission policies](https://docs.microsoft.com/en-us/microsoftteams/teams-app-permission-policies) to restrict access to this app to the members of the experts team.
+    * We recommend using [app permission policies](https://docs.microsoft.com/en-us/microsoftteams/teams-app-permission-policies) to restrict access to this app to the members of the experts team.
 
 1. Install the app (the `WorkplaceAwards.zip` package) to your team.
 
