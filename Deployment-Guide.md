@@ -181,9 +181,13 @@ This step covers the Teams application package creation for teams scope and make
 
 1. Change the `<<botId>>` placeholder to your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID".
 
-1. In the "validDomains" section, replace the `<<appDomain>>` with your Bot App Service's domain. This will be `[BaseResourceName].azurefd.net`. For example if you chose "contosoworkplaceawards" as the base name, change the placeholder to `contosoworkplaceawards.azurefd.net`.
+1. Replace `<appbaseurl>` placeholder in configurationTabs.configurableUrl with the Azure front door URL created i.e.'https://[BaseResourceName].azurefd.net'. For example if you chose contoso-workplaceawards then the appbaseurl will be https://contoso-workplaceawards.azurefd.net. 
+  > note : please make sure to keep the URL path `/config-tab` as is. 
 
-1. In the "webApplicationInfo" section, replace the `<<Application client id>>` with Bot Client ID of the app created in Step 1. Also replace `<<Application URI>>` with following Application ID URI set in Step 3(3). This will be as follows `api://[BaseResourceName].azurefd.net/<<Application client id>>`. For e.g. `api://contosoworkplaceawards.azurefd.net/19c1102a-fffe-46c4-9a85-016bec13e0ab`
+1. In the "validDomains" section, replace the `<<appDomain>>` with your Bot App Service's domain. This will be `[BaseResourceName].azurefd.net`. For example if you chose "contosoworkplaceawards" as the base name, change the placeholder to `contosoworkplaceawards.azurefd.net`.
+  > note : please make sure to not add https:// in valid domains.
+
+1. In the "webApplicationInfo" section, replace the `<<botId>>` with Bot Client ID of the app created in Step 1. Also replace `api://<<applicationurl>>/<<botId>>` with following Application URI appended with bot client id. This will be as follows for example `api://contoso-workplaceawards.azurefd.net/19c1102a-fffe-46c4-9a85-016bec13e0ab` where contoso-workplaceawards is the base resource URL used under valid domains and configurable tabs and 19c1102a-fffe-46c4-9a85-016bec13e0ab is the bot client id. 
 
 1. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
 
@@ -198,7 +202,7 @@ This step covers the Teams application package creation for teams scope and make
 
 1. You can also upload it to your tenant's app catalog, so that it can be available for everyone in your tenant to install. See [here](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams)
 
-* We recommend using [app permission policies](https://docs.microsoft.com/en-us/microsoftteams/teams-app-permission-policies) to restrict access to this app to the members of the experts team.
+    * We recommend using [app permission policies](https://docs.microsoft.com/en-us/microsoftteams/teams-app-permission-policies) to restrict access to this app to the members of the experts team.
 
 1. Install the app (the `WorkplaceAwards.zip` package) to your team.
 
