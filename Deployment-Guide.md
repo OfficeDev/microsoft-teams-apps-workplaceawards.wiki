@@ -31,17 +31,17 @@ Register one Azure AD applications in your tenant's directory: for the bot and t
 
 5. Leave the "Redirect URL" field blank.
 
-    [[/Images/multitenant_app_creation.png|Multi tenant selection in app registration portal]]
+    [[/Images/multitenant_app_creation.PNG|Multi tenant selection in app registration portal]]
 
 6. Click on the "Register" button.
 
 7. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID**; we will need it later. Verify that the "Supported account types" is set to **Multiple organizations**.
 
-    [[/Images/MultitenantAppOverview.png| App registration overview page]] 
+    [[/Images/MultitenantAppOverview.PNG| App registration overview page]] 
 
 8. On the side rail in the Manage section, navigate to the "Certificates & secrets" section. In the Client secrets section, click on "+ New client secret". Add a description for the secret and select Expires as "Never". Click "Add".
 
-    [[/Images/multitenant_app_secret.png| App registration secret overview page]]
+    [[/Images/multitenant_app_secret.PNG| App registration secret overview page]]
 
 9. Once the client secret is created, copy its **Value**, please take a note of the secret as it will be required later.
 
@@ -65,7 +65,7 @@ We recommend that you copy these values into a text file, using an application l
 
 3. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
 
-    [[/Images/custom_deployment.png|Custom deployment page]]
+    [[/Images/CustomDeployment.PNG|Custom deployment page]]
 
 4. Select a subscription and resource group.
 
