@@ -23,27 +23,27 @@ Register one Azure AD applications in your tenant's directory: for the bot and t
   
 1. Log in to the Azure Portal for your subscription, and go to the "App registrations" blade [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps).
 
-1. Click on "New registration", and create an Azure AD application.
+2. Click on "New registration", and create an Azure AD application.
 
-1.  **Name**: The name of your Teams app - if you are following the template for a default deployment, we recommend "Workplace Awards".
+3.  **Name**: The name of your Teams app - if you are following the template for a default deployment, we recommend "Workplace Awards".
 
-1.  **Supported account types**: Select "Accounts in any organizational directory"
+4.  **Supported account types**: Select "Accounts in any organizational directory"
 
-1. Leave the "Redirect URL" field blank.
+5. Leave the "Redirect URL" field blank.
 
-    [[/Images/multitenant_app_creation.PNG|Multi tenant selection in app registration portal]]
+    [[/Images/multitenant_app_creation.png|Multi tenant selection in app registration portal]]
 
-1. Click on the "Register" button.
+6. Click on the "Register" button.
 
-1. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID**; we will need it later. Verify that the "Supported account types" is set to **Multiple organizations**.
+7. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID**; we will need it later. Verify that the "Supported account types" is set to **Multiple organizations**.
 
-    [[/Images/MultitenantAppOverview.PNG| App registration overview page]] 
+    [[/Images/MultitenantAppOverview.png| App registration overview page]] 
 
-1. On the side rail in the Manage section, navigate to the "Certificates & secrets" section. In the Client secrets section, click on "+ New client secret". Add a description for the secret and select Expires as "Never". Click "Add".
+8. On the side rail in the Manage section, navigate to the "Certificates & secrets" section. In the Client secrets section, click on "+ New client secret". Add a description for the secret and select Expires as "Never". Click "Add".
 
-    [[Images/multitenant_app_secret.PNG| App registration secret overview page]]
+    [[/Images/multitenant_app_secret.png| App registration secret overview page]]
 
-1. Once the client secret is created, copy its **Value**, please take a note of the secret as it will be required later.
+9. Once the client secret is created, copy its **Value**, please take a note of the secret as it will be required later.
 
 At this point you have 3 unique values:
  
@@ -61,11 +61,13 @@ We recommend that you copy these values into a text file, using an application l
 
 [![Deploy to Azure](https://azuredeploy.net/deploybutton.png)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-workplaceawards%2Fmaster%2FDeployment%2Fazuredeploy.json) 
 
-1. When prompted, log in to your Azure subscription.
+2. When prompted, log in to your Azure subscription.
 
-1. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
+3. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
 
-1. Select a subscription and resource group.
+    [[/Images/custom_deployment.png|Custom deployment page]]
+
+4. Select a subscription and resource group.
 
     * We recommend creating a new resource group.
 
@@ -75,13 +77,13 @@ We recommend that you copy these values into a text file, using an application l
 
     * Azure Search
 
-1. Enter a "Base Resource Name", which the template uses to generate names for the other resources.
+5. Enter a "Base Resource Name", which the template uses to generate names for the other resources.
 
     * The app service names `[Base Resource Name]`, must be available. For example, if you select `contosoworkplaceawards` as the base name, the names `contosoworkplaceawards` must be available (not taken); otherwise, the deployment will fail with a Conflict error.
 
     * Remember the base resource name that you selected. We will need it later.
 
-1. Fill in the various IDs in the template:
+6. Fill in the various IDs in the template:
 
     * **Bot Client ID**: The application (client) ID registered in Step 1. 
 
@@ -91,15 +93,15 @@ We recommend that you copy these values into a text file, using an application l
   
     Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
 
-1. If you wish to change the app name, description, and icon from the defaults, modify the corresponding template parameters.
+7. If you wish to change the app name, description, and icon from the defaults, modify the corresponding template parameters.
 
-> NOTE: If you plan to use a custom domain name instead of relying on Azure Front Door, read the instructions [here](Custom-domain-option) first.
+> NOTE: If you plan to use a custom domain name instead of relying on Azure Front Door, read the instructions [here](https://github.com/OfficeDev/microsoft-teams-apps-workplaceawards/wiki/Custom-domain-option) first.
 
-1. Agree to the Azure terms and conditions by clicking on the check box "I agree to the terms and conditions stated above" located at the bottom of the page.
+8. Click on "Review+Create" to start the deployment.It will validate the parameters provided in the template .Once the validation is passed,click on create to start the deployment.
 
-1. Click on "Purchase" to start the deployment.
+   [[/Images/Validationpassed.png|Deploy to Azure]]
 
-1. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 20 minutes for the deployment to finish.
+9. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 20 minutes for the deployment to finish.
 
 ## Step 3: Set up authentication for the app
 
@@ -113,18 +115,15 @@ We recommend that you copy these values into a text file, using an application l
 
 1. Select 'Accounts in any organizational directory (Any Azure AD directory - Multitenant)' under Supported account types and click "+Add a platform". 
 
+
 1. On the flyout menu, Select "Web"
 
     [[/Images/RedirectUrlMenu.png|Redirect web URL selection flyout menu]]
 
-1. Add `https://[baseresourcename].azurefd.net/signin-simple-end` under Redirect URLs and click Configure button. 
+1. Add `**Redirect URI:** Enter `%redirectUri%` from the template deployment output for the URL e.g. `https://[baseresourcename].azurefd.net/signin-simple-end`and select the check boxes "Access tokens" and "ID tokens"and then click "Configure" button and the bottom. 
    For e.g. 
 
-   [[/Images/RedirectUrlConfiguration.png | Configure redirect URL]]
-
-1. Once the flyout menu close, scroll bottom to section 'Implicit Grant' and select check boxes "Access tokens" and "ID tokens" and click "Save" at the top bar.
-
-   [[/Images/ImplicitGrant.png | Implicit Grant registration]]
+   [[/Images/Configureweb.png|Set up authentication for the app]]
 
 1. Under left menu, select  **Expose an API**  under  **Manage**. 
 
@@ -146,7 +145,7 @@ We recommend that you copy these values into a text file, using an application l
 1.  Ensure that  **State**  is set to  **Enabled**
 
 1.  Select  **Add scope**
-    -   Note: The domain part of the  **Scope name**  displayed just below the text field should automatically match the  **Application ID**  URI set in 
+    -   Note: The domain part of the  **Scope name**  displayed just below the text field should automatically match the  Application ID URI set in 
         the previous step, with  `/access_as_user`  appended to the end; for example:
         -   `api://subdomain.example.com:6789/c6c1f32b-5e55-4997-881a-753cc1d563b7/access_as_user`
 
@@ -187,7 +186,9 @@ This step covers the Teams application package creation for teams scope and make
 1. In the "validDomains" section, replace the `<<appDomain>>` with your Bot App Service's domain. This will be `[BaseResourceName].azurefd.net`. For example if you chose "contosoworkplaceawards" as the base name, change the placeholder to `contosoworkplaceawards.azurefd.net`.
   > note : please make sure to not add https:// in valid domains.
 
-1. In the "webApplicationInfo" section, replace the `<<botId>>` with Bot Client ID of the app created in Step 1. Also replace `api://<<applicationurl>>/<<botId>>` with following Application URI appended with bot client id. This will be as follows for example `api://contoso-workplaceawards.azurefd.net/19c1102a-fffe-46c4-9a85-016bec13e0ab` where contoso-workplaceawards is the base resource URL used under valid domains and configurable tabs and 19c1102a-fffe-46c4-9a85-016bec13e0ab is the bot client id. 
+1. In the "webApplicationInfo" section, replace the `<<botId>>` with Bot Client ID of the app created in Step 1. 
+
+1. Replace `<<ApplicationIdURI>>` with the Application ID URI value of your registered app. This will have a value in a format similar to `api://<<applicationurl>>/<<botId>>`. For example `api://contoso-workplaceawards.azurefd.net/19c1102a-fffe-46c4-9a85-016bec13e0ab` where contoso-workplaceawards is the base resource URL used under valid domains and configurable tabs and 19c1102a-fffe-46c4-9a85-016bec13e0ab is the bot client id. 
 
 1. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
 
@@ -208,4 +209,4 @@ This step covers the Teams application package creation for teams scope and make
 
 ### Troubleshooting
 
-Please see our [Troubleshooting](Troubleshooting) page.
+Please see our [Troubleshooting](https://github.com/OfficeDev/microsoft-teams-apps-workplaceawards/wiki/Troubleshooting) page.
