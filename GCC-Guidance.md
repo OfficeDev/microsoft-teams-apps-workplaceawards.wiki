@@ -168,7 +168,9 @@ We recommend that you copy these values into a text file, using an application l
 ## Step 2: Deploy bots to your Azure Commercial subscription
 
 1. Click on the "Deploy to Azure" button below.
+
 [![Deploy to Azure](https://azuredeploy.net/deploybutton.png)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-workplaceawards%2Fmaster%2FDeployment%2FGCC%2Fbotazuredeploy.json)
+
 2. When prompted, log in to your **Azure Commercial subscription**.
 3. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
 
@@ -197,7 +199,9 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 ## Step 3: Deploy remaining resources to your Azure Government subscription
 
 1. Click on the "Deploy to Azure" button below.
+
 [![Deploy to Azure](https://azuredeploy.net/deploybutton.png)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-workplaceawards%2Fmaster%2FDeployment%2FGCC%2Fotherresourcesazuredeploy.json)
+
 2. When prompted, log in to your **Azure Government subscription**.
 3. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
 
