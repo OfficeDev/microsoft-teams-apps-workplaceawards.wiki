@@ -8,7 +8,7 @@ Microsoft Cloud for Government provides a comprehensive cloud platform designed 
 
 Depending on the cloud offerings that are used, there are differences to consider in terms of service availability and URLs to access and manage those services. Here is a global representation of these different configuration across Office 365, Azure and Power Platform for Commercial and US Gov cloud offerings.
 
-[[/Images/GCCHigh1.PNG|GCCHigh1]]
+[[/Images/GCCHigh1.png|GCCHigh1]]
 
 If you need more information on these offerings for US Sovereign Cloud, please refer to the following article - https://aka.ms/AA632wo
 
@@ -107,7 +107,7 @@ In this setup, the Office 365 users and Microsoft Teams service are hosted in a 
 To register a bot as an application in Microsoft Teams, the bot needs to be registered on the Azure Bot Service. This Azure Bot Service also needs to be deployed on an Azure subscription that is linked to the Azure AD tenant where your O365 users and Microsoft Teams service are. This is what we call the hybrid deployment.
 Here is a high-level representation for the hybrid deployment.
 
-[[/Images/GCCHigh2.PNG|GCCHigh2]]
+[[/Images/GCCHigh2.png|GCCHigh2]]
 
 The hybrid deployment guide considers these multiple Azure subscriptions and Azure AD tenant. It also details the sequence and order of deployment of these resources.
 
@@ -214,7 +214,7 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 - **Tenant ID**: The tenant ID registered in Step 1. If your Microsoft Teams tenant is same as Azure subscription tenant, then we would recommend to keep the default values.
 - **Bot App Insights Key**: Navigate to App Insights created during Azure commercial deployment. Under left menu, select **Properties** under **Configure**. Copy the instrumentation key.
 
-[[/Images/InstrumentationKey.png|Instrumentation Key]]
+[[/Images/InstrumentationKey.PNG|Instrumentation Key]]
 
 Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
 7. If you wish to change the Git repo Url from the defaults, modify the corresponding template parameter.
