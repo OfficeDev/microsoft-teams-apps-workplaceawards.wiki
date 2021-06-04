@@ -148,7 +148,7 @@ Verify that you are on the same Azure AD tenant than your O365 users and where M
 [[/Images/multitenant_app_creation.PNG|Multi tenant selection in app registration portal]]
 
 6. Click on the "Register" button.
-7. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID**; we will need it later. Verify that the "Supported account types" is set to **Multiple organizations**.
+7. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID** and **Directory (tenant) ID**. We will need it later. Verify that the "Supported account types" is set to **Multiple organizations**.
 
 [[/Images/MultitenantAppOverview.PNG| App registration overview page]]
 
@@ -165,7 +165,7 @@ At this point you have 3 unique values:
 
 We recommend that you copy these values into a text file, using an application like Notepad. We will need these values later.
 
-## Step 2: Deploy bots to your Azure Commercial subscription
+## Step 2: Deploy bot to your Azure Commercial subscription
 
 1. Click on the "Deploy to Azure" button below.
 
@@ -173,14 +173,11 @@ We recommend that you copy these values into a text file, using an application l
 
 2. When prompted, log in to your **Azure Commercial subscription**.
 3. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
-
-[[/Images/CustomDeployment.PNG|Custom deployment page]]
-
 4. Select a subscription and resource group.
 - We recommend creating a new resource group.
 - The resource group location MUST be in a data center that supports Application Insights.
 5. Enter a "Base Resource Name", which the template uses to generate names for the other resources.
-- The app service names `[Base Resource Name]`, must be available. For example, if you select `contosoworkplaceawards` as the base name, the names `contosoworkplaceawards` must be available (not taken); otherwise, the deployment will fail with a Conflict error.
+- The app service name `[Base Resource Name]`, must be available. For example, if you select `contosoworkplaceawards` as the base name, the name `contosoworkplaceawards` must be available (not taken); otherwise, the deployment will fail with a Conflict error.
 - Note the base resource name that you selected. We will need it later.
 6. Fill in the various IDs in the template:
 * **Bot Client ID**: The application (client) ID registered in Step 1.
@@ -204,9 +201,6 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 
 2. When prompted, log in to your **Azure Government subscription**.
 3. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
-
-[[/Images/CustomDeployment.PNG|Custom deployment page]]
-
 4. Select a subscription and resource group.
 - We recommend creating a new resource group.
 - The Resource group location MUST be in a datacenter that supports: Application Insights, Storage Account, Search service.
@@ -221,6 +215,7 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 [[/Images/InstrumentationKey.PNG|Instrumentation Key]]
 
 Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
+
 7. If you wish to change the Git repo Url from the defaults, modify the corresponding template parameter.
 8. Click on "Review+Create" to start the deployment. It will validate the parameters provided in the template. Once the validation is passed, click on create to start the deployment.
 
