@@ -189,7 +189,8 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 
 9. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take up to 5 minutes for the deployment to finish.
 10. Search for Bot Service created by ARM template. Name of Bot Service will be base resource name which was provided earlier.
-11. Click on Channels in Settings section of Bot Services and click on Microsoft Teams Channel. Inside Messaging section, select "Microsoft Teams for Government" radiobutton. Click on Save button.
+11. Click on Channels in Settings section of Bot Services and click on "Edit" button for Microsoft Teams Channel. Click on Delete Channel. 
+12. Once deleted, click on "Configure Microsoft Teams Channel" icon inside "Add a featured Channel". Select "Microsoft Teams for Government" and click on Save.
 
 [[/Images/BotChannelGovernment.PNG|Add channel to bot]]
 
